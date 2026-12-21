@@ -44,14 +44,3 @@
 .DS_Store
 **/__pycache__/
 *.pyc
-
-# Artwork source only. Generated albums and bindings stay in runs/.
-!/afterimages.py
-!/Afterimages.command
-!/art/
-!/art/*.js
-!/art/*.mjs
-!/art/*.py
-!/art/index.html
-!/art/stage.css
-!/art/README.md
