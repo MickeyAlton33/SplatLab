@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SplatLab</title>
+<link rel="icon" type="image/svg+xml" href="/iris.svg">
+<link rel="stylesheet" href="/viewer.css">
+<script type="importmap">{"imports":{"three":"/three.js","three/addons/postprocessing/Pass.js":"/Pass.js","spark":"/spark.js"}}</script>
+</head>
+<body>
+<canvas tabindex="0" id="studio" aria-label="3D scene. Drag to look, use WASD to walk or choose a camera below."></canvas>
+<div id="controls">
+  <header>
+    <button id="home" aria-label="Back to the opening view" title="Reset view (R)"><img src="/iris.svg" width="39" height="39" alt="">SplatLab</button>
+    <div role="group" aria-label="Viewer controls">
+      <button id="tour" aria-label="Play tour" title="Play or stop the tour (C)"><svg viewBox="0 0 24 24"><path d="M6 4.5L19 12 6 19.5Z" fill="currentColor"/></svg><span>Play tour</span></button>
+      <button id="save" title="Save a high resolution image (P)" aria-label="Save image"><svg viewBox="0 0 24 24"><path d="M3.5 6.7h4l1.6-2.5H15l1.6 2.5h4A1.5 1.5 0 0122 8.2v10a1.5 1.5 0 01-1.5 1.5h-17A1.5 1.5 0 012 18.2v-10a1.5 1.5 0 011.5-1.5Z"/><circle cx="12" cy="13" r="4.1"/></svg></button>
+      <button id="full" title="Full screen (F)" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+      <button id="help" title="Controls and scan details (?)" aria-label="Help"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.7"/><path d="M9 9a3 3 0 016 0c0 2.6-3 2.3-3 4.5M12 17h.01" stroke-width="2.1"/></svg></button>
+    </div>
+  </header>
+  <footer>
+    <div id="caption"><h1 id="view">View 01</h1><div class="hint"><span class="desktop">Drag to look &nbsp; · &nbsp; WASD to move &nbsp; · &nbsp; Scroll to zoom</span><span class="touch">Swipe to look &nbsp; · &nbsp; Pinch to zoom</span></div></div>
+    <nav id="strip" aria-label="Choose a camera"></nav>
+  </footer>
+  <div id="time"></div>
+</div>
+<dialog id="guide" aria-labelledby="guide-title">
+  <button id="dismiss" aria-label="Close">×</button>
+  <h2 id="guide-title">Inside the scene</h2>
+  <p>Choose a frame to jump to a camera. Drag or walk to take control during the tour.</p>
+  <dl>
+    <dt>Move or turn</dt><dd>WASD or arrows</dd>
+    <dt>Faster</dt><dd>Shift</dd>
+    <dt>Raise or lower the camera</dt><dd>E / Q</dd>
+    <dt>Look and zoom</dt><dd>Drag / scroll</dd>
+    <dt>Choose a camera</dt><dd>1 – 8</dd>
+    <dt>Tour or reset</dt><dd>C / R</dd>
+    <dt>Save a picture</dt><dd>P</dd>
+    <dt>Hide controls or go full screen</dt><dd>H / F</dd>
+    <dt>Compare raw splats</dt><dd>B</dd>
+    <dt>Show Gaussian centers</dt><dd>G</dd>
+  </dl>
+  <p id="facts"></p>
+  <p>Objects stay fixed. Thin edges may soften when you move away from the recorded path.</p>
+  <button id="compare">Show raw splats</button>
+</dialog>
+<div id="notice" role="status"></div>
+<div id="load"><img src="/iris.svg" width="68" height="68" alt=""><h2>SplatLab</h2><div id="track"><div id="meter"></div></div><p id="msg">Loading the scene</p></div>
+<script type="module" src="/viewer.js"></script>
+</body></html>

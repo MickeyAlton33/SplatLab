@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field guide · SplatLab</title>
+<style>
+body{max-width:40rem;margin:6vh auto;padding:1.5rem;background:#111518;color:#e7eae8;font:17px/1.65 system-ui}
+a,h2{color:#b1dacd}h1{line-height:1.1;letter-spacing:-.04em}h2{font-size:1.2em;margin-top:2em}code{color:#ded2ad}
+</style></head>
+<body><a href="/">← Photo Lab</a><h1>From a still image to a moving viewpoint</h1>
+<p>Choose <b>New scene</b>, drop in a photo and give it a title. Start with a small camera move. Drag to explore, scroll to zoom and double-click to recenter.</p>
+<h2>Which mode should I use?</h2>
+<p><b>Photo</b> gives a single image depth. It works well with textured surfaces and distinct foreground layers. Larger moves expose gaps behind objects.</p>
+<p><b>360° panorama</b> uses a full 2∶1 equirectangular photograph. Start with the camera near the center.</p>
+<p><b>Imagine 360°</b> synthesizes unseen areas from a description. Install it separately with <code>./setup.command imagine</code>. Expect invented geometry and seams.</p>
+<p><b>SHARP</b> predicts Gaussians from one view. This optional Apple model is for non-commercial scientific research. Review the model terms before installation.</p>
+<h2>Export</h2>
+<p>Compare the source with the depth map, adjust the camera path and play a loop. Color adjustments apply to snapshots and movies. The 3D files retain the scene colors.</p>
+<p>All processing runs locally. Exports can show details from your original pictures. Check the entire scene before sharing a file.</p>
+<h2>Moving through a real space</h2>
+<p>For a larger range of motion, record a slow walk around the subject and use <b>Scan a movie.command</b> in the SplatLab folder.</p>
+</body></html>

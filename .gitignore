@@ -1,0 +1,46 @@
+# Keep captures, scene names, calibration records and generated assets local.
+# New source categories must be opted in. Never force-add a project directory.
+*
+!/.gitignore
+!/README.md
+!/package.json
+!/package-lock.json
+!/requirements.txt
+!/requirements.lock
+!/setup.command
+!/Photo Lab.command
+!/Scan a movie.command
+!/expand.py
+!/get_models.py
+!/scene.py
+!/server.py
+!/share.py
+!/splatlab.py
+!/pipeline/
+!/pipeline/*.py
+!/pipeline/*.mjs
+!/native/
+!/native/*.cpp
+!/motion/
+!/motion/*.py
+!/motion/*.cpp
+!/web/
+!/web/lab.css
+!/web/lab.html
+!/web/lab.js
+!/web/guide.html
+!/web/offline.html
+!/player/
+!/player/*.css
+!/player/*.html
+!/player/*.js
+!/player/iris.svg
+!/tests/
+!/tests/*.py
+!/tests/*.mjs
+!/engine/
+!/engine/sd-metadata.json
+.env*
+.DS_Store
+**/__pycache__/
+*.pyc

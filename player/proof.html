@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta name="viewport" content="width=device-width"><link rel="icon" href="data:,"><script type="importmap">{"imports":{"three":"/three.js","three/addons/postprocessing/Pass.js":"/Pass.js","spark":"/spark.js"}}</script></head>
+<body style="margin:0"><canvas></canvas>
+<script type="module">
+import {rendererFor} from './renderer.js';
+import {at,cuts,tour} from './shots.js';
+try{
+const scene=await rendererFor(document.querySelector('canvas'));
+scene.resize(innerWidth,innerHeight);scene.aim(at(0));
+await scene.stable();window.demo={...scene,at,cuts,tour};document.body.dataset.ready='yes';
+}catch(e){console.error(e);document.body.dataset.ready='error'}
+</script></body></html>

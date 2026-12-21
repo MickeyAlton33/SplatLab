@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Splat Lab · Photo studio</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/lab.css">
+<script type="importmap">{"imports":{"three":"/three.js","three/addons/":"/addons/","spark":"/spark.js"}}</script>
+</head>
+<body>
+<header>
+  <a href="/" class="brand" title="SplatLab photo library"><svg width="31" height="31" viewBox="0 0 38 38" stroke="currentColor" stroke-width="1.9" fill="none"><ellipse cx="19" cy="19" rx="16" ry="8" transform="rotate(-40 19 19)"/><ellipse cx="19" cy="19" rx="16" ry="8" transform="rotate(22 19 19)"/><ellipse cx="19" cy="19" rx="16" ry="8" transform="rotate(82 19 19)"/></svg>Splat Lab</a>
+  <span class="spacer"></span><span id="disk"></span><a href="/guide" target="_blank" rel="noopener">Field guide ↗</a>
+  <button class="primary" id="add">＋ New scene</button>
+</header>
+<main>
+ <div class="workspace">
+  <div class="topline"><h1 id="title">Your scenes</h1><div id="modes" class="segment">
+   <button data-mode="3d" aria-pressed="true">3D</button><button data-mode="dots">Splats</button><button data-mode="depth">Depth</button><button data-mode="original">Source</button>
+  </div></div>
+  <section id="stage" aria-label="Interactive preview">
+   <canvas id="canvas" aria-label="Drag to move. Use the scroll wheel to zoom. Double click to recenter."></canvas>
+   <img id="flat" alt="Reference image" hidden>
+   <div id="engine"></div>
+   <button id="expand" aria-label="Toggle full screen" title="Toggle full screen"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8V2h6m4 0h6v6m0 4v6h-6m-4 0H2v-6"/></svg></button>
+   <div id="hint"></div><div id="loading" role="status">Opening library…</div>
+  </section>
+  <div class="transport">
+   <button id="play" aria-label="Play motion" title="Play or pause (Space)">▶</button>
+   <input id="time" type="range" min="0" max="1000" value="0" aria-label="Camera position in loop">
+   <output id="clock">0.0 / 4 s</output><button id="center">Recenter</button>
+  </div>
+  <div class="libhead"><h2>Scene library</h2><span id="total"></span></div>
+  <nav id="library" aria-label="Choose a scene"></nav>
+ </div>
+ <aside>
+  <section><div class="row"><h2>Camera</h2><button class="muted" id="reset">Reset all</button></div>
+    <div id="tracks" class="segment"><button data-path="orbit" aria-pressed="true">Orbit</button><button data-path="slide">Slide</button><button data-path="push">Push in</button></div>
+    <div id="moves"></div>
+  </section>
+  <section><h2>Adjust image</h2><div id="grades"></div></section>
+  <section><h2>Export</h2>
+    <div id="outlets">
+      <button id="still">Snapshot <small>PNG</small></button>
+      <button id="movie">Loop <small>MP4</small></button>
+      <button id="raw">Gaussian <small>PLY</small></button>
+      <button id="zip">Compact <small>SPZ</small></button>
+      <button id="html">Offline viewer <small>HTML</small></button>
+    </div>
+    <button id="reveal">Show in Finder ↗</button>
+    <p id="meta"></p>
+  </section>
+ </aside>
+</main>
+<dialog id="new">
+ <form id="create">
+ <div class="row"><h1>New scene</h1><button type="button" id="cancel" aria-label="Cancel">×</button></div>
+ <label id="drop" for="file"><input id="file" type="file" accept="image/jpeg,image/png,image/webp,.heic,.heif" required><img id="thumb" alt="" hidden><b id="filename">Choose or drop a photo</b><span>JPG · PNG · HEIC · WebP · Up to 52 MB</span></label>
+ <label class="field">Scene name<input id="name" required maxlength="75" placeholder="Name your scene"></label>
+ <label class="field">Reconstruction<select id="algorithm">
+   <option value="photo">Photo · Fast depth</option>
+   <option value="panorama">360° panorama · Real capture</option>
+   <option value="imagine">Imagine 360° · AI extension</option>
+   <option value="sharp">Apple SHARP · Research only</option>
+ </select></label>
+ <p id="opNote"></p>
+ <div id="generative" hidden>
+ <label class="field">Describe the surroundings<input id="prompt" placeholder="A quiet courtyard, orange trees, late afternoon" maxlength="360"></label>
+ <label class="field">Seed<input type="number" min="0" max="2147483646" id="seed" value="42"></label>
+ </div>
+ <label class="check"><input type="checkbox" id="enhance" checked> Enhance contrast and sharpen detail</label>
+ <p id="error" role="alert"></p>
+ <button class="primary" id="run">Build on this Mac</button>
+ </form>
+</dialog>
+<div id="message" hidden role="status"></div>
+<script type="module" src="/lab.js"></script>
+</body></html>

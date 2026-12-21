@@ -1,0 +1,62 @@
+<!doctype html><html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>@@TITLE@@ · Splat Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#11191c;color:white;font:500 14px -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+main{display:grid;place-items:center;height:100dvh;overflow:hidden}canvas{touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+h1,p{position:fixed;left:50%;transform:translateX(-50%);font-weight:550;background:#101516cb;border-radius:12px;padding:10px 15px;pointer-events:none;max-width:90%;text-align:center;width:max-content}
+p{bottom:14px}h1{top:12px;font-size:16px}</style>
+<main></main><h1>@@TITLE@@</h1><p id="state">Opening offline scene…</p>
+<pre hidden>@@LICENSE@@</pre>
+<script>
+function bytes(x){const s=atob(x),a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return a}
+const imports={};
+for(const [key,mod] of Object.entries(@@MODULES@@))imports[key]=URL.createObjectURL(new Blob([bytes(mod)],{type:'text/javascript'}));
+const map=document.createElement('script');map.type='importmap';map.textContent=JSON.stringify({imports});document.head.appendChild(map);
+</script>
+<script type="module">
+const info=document.getElementById('state');
+try{
+ const [T,{SplatMesh,SparkRenderer,SplatFileType}]=await Promise.all([import('three'),import('spark')]);
+ const s=@@META@@;
+ const renderer=new T.WebGLRenderer({powerPreference:'high-performance'});
+ const canvas=renderer.domElement;document.querySelector('main').append(canvas);
+ const camera=new T.PerspectiveCamera(65,1,.008,3000);
+ const scene=new T.Scene();scene.background=new T.Color(0x11191c);
+ scene.add(new SparkRenderer({renderer,sortRadial:true,enableLod:false}));
+ const mesh=new SplatMesh({fileBytes:bytes('@@CONTENT@@'),fileName:'scene.spz',fileType:SplatFileType.SPZ,raycastable:false,lod:false});
+ mesh.quaternion.set(1,0,0,0);
+ await mesh.initialized;scene.add(mesh);
+ let x=0,y=0,zoom=1.08,drag,dirty=16;
+ function size(){
+  camera.aspect=s.pano?innerWidth/innerHeight:s.width/s.height;
+  const w=Math.min(innerWidth,innerHeight*camera.aspect);
+  renderer.setPixelRatio(Math.min(2,devicePixelRatio,Math.sqrt(2600000*camera.aspect)/w));
+  renderer.setSize(w,w/camera.aspect);dirty=8;
+ }
+ size();window.onresize=size;
+ const clamp=T.MathUtils.clamp;
+ canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY]};
+ canvas.onlostpointercapture=()=>drag=null;
+ canvas.onpointermove=e=>{
+  if(!drag)return;
+  const a=e.clientX-drag[0],b=e.clientY-drag[1];
+  if(s.pano){x+=a*.0045;y=clamp(y+b*.0045,-1.47,1.47)}
+  else{x=clamp(x-a*.008,-1.4,1.4);y=clamp(y+b*.008,-.9,.9)}
+  drag=[e.clientX,e.clientY];dirty=8;
+ };
+ canvas.onwheel=e=>{e.preventDefault();zoom=clamp(zoom-e.deltaY*.001,1,2.5);dirty=8};
+ canvas.ondblclick=()=>{zoom=1.08;x=y=0;dirty=8};
+ function tick(){
+   if(dirty>0){
+    dirty--;
+    if(s.pano){camera.rotation.set(y,x,0,'YXZ');camera.fov=73/zoom}
+    else{camera.position.set(x*s.near*.077,y*s.near*.077,0);camera.lookAt(0,0,-s.center);camera.fov=360/Math.PI*Math.atan(s.height/(2*s.focal*zoom))}
+    camera.updateProjectionMatrix();renderer.render(scene,camera);
+   }
+   requestAnimationFrame(tick);
+ }
+ tick();setTimeout(()=>dirty=8,600);
+ info.textContent='Drag to explore · Scroll to zoom · Double click to reset';document.body.dataset.ready='yes';
+}catch(e){info.textContent='Open in Chrome with graphics acceleration. '+e.message;console.error(e)}
+</script></html>

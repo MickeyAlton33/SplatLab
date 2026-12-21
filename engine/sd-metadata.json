@@ -1,0 +1,90 @@
+{
+  "id": "stable-diffusion-v1-5/stable-diffusion-inpainting",
+  "sha": "8a4288a76071f7280aedbdb3253bdb9e9d5d84bb",
+  "siblings": [
+    {
+      "rfilename": "README.md",
+      "size": 15107
+    },
+    {
+      "rfilename": "feature_extractor/preprocessor_config.json",
+      "size": 342
+    },
+    {
+      "rfilename": "model_index.json",
+      "size": 548
+    },
+    {
+      "rfilename": "safety_checker/config.json",
+      "size": 4777
+    },
+    {
+      "rfilename": "safety_checker/model.fp16.safetensors",
+      "size": 608018440,
+      "lfs": {
+        "sha256": "08902f19b1cfebd7c989f152fc0507bef6898c706a91d666509383122324b511",
+        "size": 608018440,
+        "pointerSize": 134
+      }
+    },
+    {
+      "rfilename": "scheduler/scheduler_config.json",
+      "size": 313
+    },
+    {
+      "rfilename": "text_encoder/config.json",
+      "size": 617
+    },
+    {
+      "rfilename": "text_encoder/model.fp16.safetensors",
+      "size": 246144864,
+      "lfs": {
+        "sha256": "77795e2023adcf39bc29a884661950380bd093cf0750a966d473d1718dc9ef4e",
+        "size": 246144864,
+        "pointerSize": 134
+      }
+    },
+    {
+      "rfilename": "tokenizer/merges.txt",
+      "size": 524619
+    },
+    {
+      "rfilename": "tokenizer/special_tokens_map.json",
+      "size": 472
+    },
+    {
+      "rfilename": "tokenizer/tokenizer_config.json",
+      "size": 806
+    },
+    {
+      "rfilename": "tokenizer/vocab.json",
+      "size": 1059962
+    },
+    {
+      "rfilename": "unet/config.json",
+      "size": 748
+    },
+    {
+      "rfilename": "unet/diffusion_pytorch_model.fp16.safetensors",
+      "size": 1719154104,
+      "lfs": {
+        "sha256": "24b788b4a777748377cc20364eea4ae113c8c42f4468c16bc8c02fdae5492af9",
+        "size": 1719154104,
+        "pointerSize": 135
+      }
+    },
+    {
+      "rfilename": "vae/config.json",
+      "size": 552
+    },
+    {
+      "rfilename": "vae/diffusion_pytorch_model.fp16.safetensors",
+      "size": 167335342,
+      "lfs": {
+        "sha256": "4fbcf0ebe55a0984f5a5e00d8c4521d52359af7229bb4d81890039d2aa16dd7c",
+        "size": 167335342,
+        "pointerSize": 134
+      }
+    }
+  ]
+}
